@@ -1,0 +1,63 @@
+# Render Blueprint — deploys the Allerion web stack with no VPS.
+#
+#   Store:    https://allerion-store.onrender.com    (skills store, Stripe checkout)
+#   Platform: https://allerion-platform.onrender.com (marketing site + CRM)
+#
+# Deploy: Render dashboard -> New -> Blueprint -> pick this repo/branch.
+# Custom domains (allerion.io, skills.allerion.io) are added per-service in the
+# Render dashboard afterwards; Render issues TLS automatically.
+#
+# NOTE: the free plan has an ephemeral disk — the SQLite order/CRM databases
+# reset on each deploy or restart. Stripe's dashboard remains the durable record
+# of sales (and the webhook re-records on replay). For durable local data,
+# upgrade the service and attach a Render Disk mounted at /data.
+
+services:
+  - type: web
+    name: allerion-store
+    runtime: docker
+    plan: free
+    region: ohio
+    branch: claude/nvidia-ai-models-access-mmn5n5   # switch to main after merge
+    dockerfilePath: ./apps/store/Dockerfile
+    dockerContext: ./apps/store
+    healthCheckPath: /healthz
+    envVars:
+      - key: STORE_BASE_URL
+        value: https://allerion-store.onrender.com
+      - key: STORE_SIGNING_SECRET
+        generateValue: true          # Render mints a stable secret
+      - key: STRIPE_API_KEY
+        sync: false                  # set in dashboard: sk_test_ then sk_live_
+      - key: STRIPE_WEBHOOK_SECRET
+        sync: false                  # from Stripe webhook endpoint (optional)
+      # Test-mode Price ids (sandbox acct_1TissgDCOCaYiMmZ); replace for live.
+      - key: STRIPE_PRICE_PR_REVIEW_PRO
+        value: price_1UDdYuDCOCaYiMmZzVbaoOwV
+      - key: STRIPE_PRICE_CHANGELOG_CRAFT
+        value: price_1UDdZ6DCOCaYiMmZOuQh2ZQB
+      - key: STRIPE_PRICE_TEST_FORGE
+        value: price_1UDdZ7DCOCaYiMmZpOgYg6rk
+      - key: STRIPE_PRICE_ALLERION_ASSISTANT
+        value: price_1UDdZ9DCOCaYiMmZ2CI2yZOF
+      - key: STRIPE_PRICE_CODEX_DEVKIT
+        value: price_1UDdZADCOCaYiMmZX8K54Cco
+      - key: STRIPE_PRICE_DEVKIT_BUNDLE
+        value: price_1UDdZBDCOCaYiMmZQjZEa9nF
+
+  - type: web
+    name: allerion-platform
+    runtime: docker
+    plan: free
+    region: ohio
+    branch: claude/nvidia-ai-models-access-mmn5n5   # switch to main after merge
+    dockerfilePath: ./apps/platform/Dockerfile
+    dockerContext: ./apps/platform
+    healthCheckPath: /healthz
+    envVars:
+      - key: PLATFORM_BASE_URL
+        value: https://allerion-platform.onrender.com
+      - key: STORE_URL
+        value: https://allerion-store.onrender.com
+      - key: STRIPE_API_KEY
+        sync: false
