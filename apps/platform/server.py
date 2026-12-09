@@ -450,7 +450,8 @@ class Handler(BaseHTTPRequestHandler):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--port", type=int, default=8099)
+    ap.add_argument("--port", type=int,
+                    default=int(os.environ.get("PORT", "8099")))  # PaaS (Render etc.) injects PORT
     ap.add_argument("--host", default="127.0.0.1")
     args = ap.parse_args()
     init_db()
