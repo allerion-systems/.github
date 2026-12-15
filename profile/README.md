@@ -1,32 +1,22 @@
 <div align="center">
-
-```
-    _/\_
-```
-
-**Autonomous intelligence for the built world.**
-
----
-
-We design, deploy, and operate multi-agent AI systems for infrastructure, construction, and industrial operations.
-
-Our agents estimate. Our agents build. Our agents never sleep.
-
----
-
+  <img src="./assets/allerion-logo-primary.svg" alt="Allerion logo" width="760" />
+  <br/>
+  <strong>Allerion Systems</strong>
+  <br/>
+  <a href="https://allerion.io">allerion.io</a>
 </div>
 
-| Domain | Capability |
-|--------|-----------|
-| Digital Twin | 3D BIM infrastructure intelligence — real-time spatial data at industrial scale |
-| Construction ERP | Autonomous cost estimation, BOQ generation, CAD/BIM takeoff |
-| Agent Orchestration | Multi-agent swarms — agents hiring agents via A2A protocol |
-| Sovereign AI | Self-hosted LLM deployment on private infrastructure |
+---
 
 <div align="center">
-
----
-
-*We don't sell software. We deploy intelligence.*
-
+  <img src="./assets/allerion-app-icon.png" alt="Allerion app icon" width="180" />
 </div>
+
+### Brand kit
+- **Primary logo**: `profile/assets/allerion-logo-primary.svg`
+- **Terminal logo**: `profile/assets/allerion-logo-terminal.svg`
+- **App icon**: `profile/assets/allerion-app-icon.png` (with SVG source)
+
+### Identity
+- Brand: **Allerion**
+- Signature mark: roofline + wordmark system
